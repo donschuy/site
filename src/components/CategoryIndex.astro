@@ -1,0 +1,60 @@
+---
+import '../styles/common.css';
+import '../styles/index.css';
+import data from '../pages/index.json';
+
+interface Props {
+  /** Folder name under src/pages, e.g. "retro". */
+  category: string;
+  /** Display name shown in the heading and page title, e.g. "Retro". */
+  title: string;
+}
+
+const { category, title } = Astro.props;
+
+// Only show articles that live in this category's folder.
+const articles = data.articles
+  .filter(article => article.href.startsWith(`/${category}/`))
+  .map(article => ({
+    ...article,
+    // Preview paths in index.json may be relative to the site root; make them
+    // absolute so they still resolve from /<category>/.
+    preview: article.preview && !article.preview.startsWith('/')
+      ? `/${article.preview}`
+      : article.preview,
+  }));
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/icons8-tree-pulsar-color-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} - Don Schuy's Activity Book</title>
+	</head>
+	<body class="home">
+		<h1>Don Schuy's Activity Book: {title}</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/subscribe-form">Subscribe</a>
+    </nav>
+
+    <nav>
+      {articles.map(article => (
+        <li class="card" style={article.previewBorderStyle}>
+          <a href={article.href} style={article.titleStyle}>{article.title}
+            {article.preview &&
+              <div><img src={article.preview} /></div>
+            }
+            <div class="entry-date" style={article.dateStyle}>{article["entry-date"]}</div>
+          </a>
+        </li>
+      ))}
+    </nav>
+  </body>
+</html>

@@ -1,6 +1,15 @@
 {
   "articles": [
     {
+      "href": "/retro/c64",
+      "title": "Commodore 64",
+      "entry-date": "November 29, 2026",
+      "preview": "c64/preview.webp",
+      "previewBorderStyle": "background-color:#404063;border-color:#404063",
+      "titleStyle": "color:#FFFFFF",
+      "dateStyle": "color:#D3D3D3"
+    },
+    {
       "href": "/retro/atari-800",
       "title": "Atari 800",
       "entry-date": "November 20, 2026",
